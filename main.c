@@ -154,7 +154,7 @@ void comprobar_Victoria(int row, int col)
     // Comprobamos la AntiDiagonal
     for (int i = 0; i < N; i++)
     {
-        if (board[i][N-i] != player)
+        if (board[i][N - 1 - i] != player)
         {
             break;
         }
@@ -192,8 +192,21 @@ int main()
         while (SDL_PollEvent(&e))
         {
             if (e.type == SDL_QUIT)
+            {
                 running = 0;
-
+            }
+            if (e.key.keysym.sym == SDLK_SPACE)
+            {
+                turn = 1;
+                for (int i = 0; i < N; i++)
+                {
+                    for (int j = 0; j < N; j++)
+                    {
+                        board[i][j] = ' ';
+                        
+                    }
+                }
+            }
             if (e.type == SDL_MOUSEBUTTONDOWN)
             {
                 selectedCol = (float)e.button.x / (float)WIDTH * N;
